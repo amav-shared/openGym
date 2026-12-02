@@ -31,6 +31,9 @@ concurrency:
 
 jobs:
   build:
+    # Fork (amav-shared/opengym): only upstream publishes the demo; the fork publishes its own
+    # app with fork-pages.yml, and a repository has one Pages site.
+    if: github.repository == 'DuarteSantos8/openGym'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

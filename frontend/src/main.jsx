@@ -16,11 +16,15 @@ import { guardFocusZoom } from './lib/viewport-zoom.js'
 import { initBuildCaps } from './lib/channel.js'
 import { startNetLog } from './lib/net-log.js'
 import { applyDisplay } from './lib/display-prefs.js'
+import { catchGoogleReturn } from './lib/gsheets-run.js'
 
 // App.jsx restores per-route scroll itself; the browser's own attempt races it.
 // A script that dies before the app draws would otherwise leave the boot logo lifting forever.
 window.addEventListener('error', hideBoot, { once: true })
 handOverFromLaunchScreen()
+
+// Fork add-on: back from Google's sign-in (lib/gsheets-run.js), before the router reads the address.
+if (!MOBILE) catchGoogleReturn()
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 
