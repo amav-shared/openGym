@@ -28,6 +28,7 @@ import { setSlot, slotChoice, slotSound, toneFor, kindChoice, setKindSound, soun
 import OwnSounds from '../components/OwnSounds.jsx'
 import { confirmBackupImport } from '../components/backup-restore.js'
 import { WebDavRow } from '../components/WebDavBackup.jsx'
+import { GoogleSheetsRow } from '../components/GoogleSheetsSync.jsx'
 import { StreakIconRows } from '../components/StreakIconPicker.jsx'
 import { StreakRuleRow, StreakExcuseRow } from '../components/StreakRule.jsx'
 import { PinnedBadges } from '../components/Streak.jsx'
@@ -1241,6 +1242,8 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         <Row icon="share" iconTint="var(--green)" title={t('Export as spreadsheet (CSV)')} subtitle={t('Workouts, body weight and measurements')} accessory="chevron" onClick={csvExportSheet} tour="data-csv" />
         {/* A daily copy in a WebDAV folder of your own (#582), the same sheet as Integrations'. */}
         {!DEMO && !offline && <WebDavRow />}
+        {/* Fork add-on: Google Sheets sync, web build only (Google refuses sign-in inside the app shells). */}
+        {!DEMO && !MOBILE && <GoogleSheetsRow />}
         {/* 14 is AUTO_BACKUP_KEEP in lib/mobile.js, written out because the Settings tests mock
             that module wholesale; mobile.autobackup.test.js pins the two together. */}
         {MOBILE && <Row icon="folder" iconTint="var(--blue)" title={t('Auto-backup on changes')} tour="data-auto"
